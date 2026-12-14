@@ -152,7 +152,7 @@
       map.on('click', e => updateApp(null, e.latlng.lat, e.latlng.lng));
     }
 
-    function updateApp(city = 'Islamabad', lat = null, lon = null) {
+    function updateApp(city = 'London', lat = null, lon = null) {
       const q = city ? `q=${city}` : `lat=${lat}&lon=${lon}`;
       
       $.get(`https://api.openweathermap.org/data/2.5/weather?${q}&appid=${apiKey}&units=metric`, (data) => {
