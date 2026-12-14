@@ -812,451 +812,643 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Interactive City Search, Unit Conversion, and Mobile Menu Script -->
   <script data-stitch-original-script="8c1135688409f231===../../images/landmark_tower_london.jpg|||eb45a5a729a567ae===../../images/landmark_british_museum.jpg|||783273c513211d78===../../images/landmark_buckingham_palace.jpg|||8f8f240cfe2a7c27===../../images/landmark_westminster_abbey.jpg">
-    (function () {
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileNav = document.getElementById('mobile-nav');
-      if (mobileBtn && mobileNav) {
-        mobileBtn.addEventListener('click', () => {
-          const isHidden = mobileNav.hasAttribute('hidden');
-          if (isHidden) {
-            mobileNav.removeAttribute('hidden');
-            mobileBtn.setAttribute('aria-expanded', 'true');
-          } else {
-            mobileNav.setAttribute('hidden', '');
-            mobileBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-
-      const CITIES = {
-        "London": {
-          country: "United Kingdom • 51.51° N, 0.13° W",
-          tempC: 11, feelsC: 9, condition: "Mostly Cloudy", icon: "partly_cloudy_day",
-          wind: "18 km/h WSW", humidity: "76%", precip: "20% • 0.4 mm",
-          updated: "Mostly Cloudy • Updated Dec 14, 13:00 GMT",
-          hourly: [
-            { t: "Now", ic: "partly_cloudy_day", c: 11, p: "20%" },
-            { t: "15:00", ic: "cloud", c: 11, p: "25%" },
-            { t: "18:00", ic: "rainy", c: 9, p: "55%" },
-            { t: "21:00", ic: "rainy", c: 8, p: "45%" },
-            { t: "00:00", ic: "nights_stay", c: 7, p: "15%" },
-            { t: "03:00", ic: "cloud", c: 6, p: "10%" },
-            { t: "06:00", ic: "wb_twilight", c: 7, p: "10%" },
-            { t: "09:00", ic: "wb_sunny", c: 10, p: "5%" }
-          ],
-          daily: [
-            { d: "Today", ic: "partly_cloudy_day", p: "20%", lo: 6, hi: 11 },
-            { d: "Tue", ic: "wb_sunny", p: "5%", lo: 5, hi: 12 },
-            { d: "Wed", ic: "rainy", p: "65%", lo: 7, hi: 10 },
-            { d: "Thu", ic: "cloud", p: "30%", lo: 6, hi: 11 },
-            { d: "Fri", ic: "partly_cloudy_day", p: "15%", lo: 5, hi: 12 }
-          ],
-          landmarks: [
-            { name: "Tower of London", rating: "4.7", reviews: "68,420", cat: "Historic Fortress • Tower Hill", desc: "11th-century royal fortress on the north bank of the Thames housing the Crown Jewels.", hours: "Open • Closes 16:30", coord: "51.508° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrDGb0XTa6VWQzWS-GFJYY3qh9p13ZXmxwKbHOdtM2KZyvpnCIHDwAE45v-epS1rY-nnT8GDuM2w_418Tg5s5xNfLqsG6fFEp-9Y1X0hi8omQwFhECqY6w8IPAAXNlMekGMx7r53CeHLuPSzSbp_UqNSBdy6tTwFrCTdofdauZdLqbnFcfUYe589exQtYjAVGsAk-iGFLD8L87aIGOon8eCVvGu-l05cAXVBDdtMFjG0_8qGYWTt24Ey_hK4fLxr4P8" },
-            { name: "British Museum", rating: "4.8", reviews: "142,150", cat: "National Museum • Bloomsbury", desc: "Iconic public institution showcasing two million years of human history and world artifacts.", hours: "Open • Free Entry", coord: "51.519° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrD_GFEl7yaPjacjVzoEsYUzPo2WzbnnFwX7s3GVLjV_CeaZ_Edwonx9SGv-T54hnSXP2IsTh_kXPp1kXLnecvvoi0u2PJlHHqWPUZhq--ztXVZdmNka7EWfybBDxfo-zuLKk4LLagBQt3t8nWtwI96U7dgd6PMY-CaRa9Yyu482Tl9zMATDvHtNtU5-ESG38XY4jQuk8Z7XCf9UQsVwDQTa0omLam4BSlNiRA11PLZQiGy3C_dU_4cPsKkyJDDFDn59wA" },
-            { name: "Buckingham Palace", rating: "4.6", reviews: "184,900", cat: "Royal Palace • Westminster", desc: "Official London residence of the British monarch, famed for its neoclassical facade and gardens.", hours: "Exterior View Daily", coord: "51.501° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrD43tftWNYSM9MG54y5Ro2bpP7Lttp_F-mdUF3l_QrZ20QJ0Mg4nnE-7w5p7lgXgGXwyw38e7Ylm1E1O9qCvUVW7aM6U4u0B0U48EcOTaXmmE04AuZkqJl3gqt7t6YTeTUtXrMZz81um5JVAv6BcvwbkwHTx-DnCV9JLvAkjzx0-WP-TDeerIfthcQm-pS7Lbv77gFwogj-ik-xSTorfeSI6PASt9d6lLtAXXtE0ocmavK0wJF-U2lxsvEWmAIYsTm5_hT1" },
-            { name: "Westminster Abbey", rating: "4.8", reviews: "52,310", cat: "Gothic Abbey • Parliament Sq", desc: "UNESCO World Heritage church and historic coronation venue dating back over a millennium.", hours: "Open • Closes 15:30", coord: "51.499° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHygYwV-wIY7OCwvmcd5B5zKNS0yfMibRx5osFt8A3CAaTywXGFTtOFDOPf-ttbsVFmbGn4QTe4kIfDhLuDoF1qWqHL8giAJv3AHt6nMsUXrG1HXcDoBf0uuZPpIeWM5i2cDhAxx0npc0H8mTJA-WLatw28dAhWr6q5w-spv63H7zSfdtaO-5t3AIlKOgwevOlZYBOoX84AbdMiWSV5jqHdDUrCm_3y4UX4YWYsr3d4LDgDQrZlBRbJeBlrs4UFqRk_rf1jw" }
-          ]
-        },
-        "Paris": {
-          country: "France • 48.86° N, 2.35° E",
-          tempC: 10, feelsC: 8, condition: "Clear & Crisp", icon: "wb_sunny",
-          wind: "14 km/h NW", humidity: "68%", precip: "10% • 0.0 mm",
-          updated: "Clear & Crisp • Updated Dec 14, 14:00 CET",
-          hourly: [
-            { t: "Now", ic: "wb_sunny", c: 10, p: "10%" },
-            { t: "16:00", ic: "partly_cloudy_day", c: 9, p: "10%" },
-            { t: "19:00", ic: "nights_stay", c: 7, p: "5%" },
-            { t: "22:00", ic: "nights_stay", c: 5, p: "5%" },
-            { t: "01:00", ic: "nights_stay", c: 4, p: "10%" },
-            { t: "04:00", ic: "cloud", c: 4, p: "15%" },
-            { t: "07:00", ic: "wb_twilight", c: 5, p: "10%" },
-            { t: "10:00", ic: "wb_sunny", c: 8, p: "5%" }
-          ],
-          daily: [
-            { d: "Today", ic: "wb_sunny", p: "10%", lo: 4, hi: 10 },
-            { d: "Tue", ic: "partly_cloudy_day", p: "15%", lo: 5, hi: 11 },
-            { d: "Wed", ic: "cloud", p: "25%", lo: 6, hi: 10 },
-            { d: "Thu", ic: "rainy", p: "55%", lo: 5, hi: 9 },
-            { d: "Fri", ic: "wb_sunny", p: "10%", lo: 4, hi: 11 }
-          ],
-          landmarks: [
-            { name: "Eiffel Tower", rating: "4.7", reviews: "392,410", cat: "Historic Monument • Champ de Mars", desc: "1889 wrought-iron lattice tower rising above the Seine with panoramic city decks.", hours: "Open • Closes 23:45", coord: "48.858° N", img: "" },
-            { name: "Louvre Museum", rating: "4.7", reviews: "312,800", cat: "Art Museum • 1st Arr.", desc: "Former royal palace housing the Mona Lisa and over 35,000 classical works.", hours: "Open • Closes 18:00", coord: "48.860° N", img: "" },
-            { name: "Notre-Dame de Paris", rating: "4.8", reviews: "118,500", cat: "Gothic Cathedral • Île de la Cité", desc: "12th-century French Gothic cathedral celebrated for its flying buttresses and rose windows.", hours: "Open • Daily", coord: "48.853° N", img: "" },
-            { name: "Arc de Triomphe", rating: "4.7", reviews: "215,900", cat: "Triumphal Arch • Champs-Élysées", desc: "Neoclassical monument honoring French victories at the center of Place Charles de Gaulle.", hours: "Open • Closes 22:30", coord: "48.873° N", img: "" }
-          ]
-        },
-        "Tokyo": {
-          country: "Japan • 35.68° N, 139.77° E",
-          tempC: 13, feelsC: 12, condition: "Clear Night", icon: "nights_stay",
-          wind: "11 km/h NNE", humidity: "52%", precip: "0% • 0.0 mm",
-          updated: "Clear Night • Updated Dec 14, 22:00 JST",
-          hourly: [
-            { t: "Now", ic: "nights_stay", c: 13, p: "0%" },
-            { t: "01:00", ic: "nights_stay", c: 11, p: "0%" },
-            { t: "04:00", ic: "nights_stay", c: 9, p: "5%" },
-            { t: "07:00", ic: "wb_sunny", c: 10, p: "5%" },
-            { t: "10:00", ic: "wb_sunny", c: 14, p: "0%" },
-            { t: "13:00", ic: "wb_sunny", c: 16, p: "0%" },
-            { t: "16:00", ic: "partly_cloudy_day", c: 14, p: "5%" },
-            { t: "19:00", ic: "nights_stay", c: 12, p: "5%" }
-          ],
-          daily: [
-            { d: "Today", ic: "wb_sunny", p: "0%", lo: 8, hi: 16 },
-            { d: "Tue", ic: "wb_sunny", p: "5%", lo: 7, hi: 15 },
-            { d: "Wed", ic: "partly_cloudy_day", p: "15%", lo: 8, hi: 14 },
-            { d: "Thu", ic: "wb_sunny", p: "5%", lo: 6, hi: 14 },
-            { d: "Fri", ic: "wb_sunny", p: "0%", lo: 7, hi: 15 }
-          ],
-          landmarks: [
-            { name: "Senso-ji Temple", rating: "4.6", reviews: "94,200", cat: "Buddhist Temple • Asakusa", desc: "Tokyo's oldest Buddhist temple, founded in 645 AD and reached via Kaminarimon Gate.", hours: "Grounds Open 24h", coord: "35.714° N", img: "" },
-            { name: "Meiji Jingu Shrine", rating: "4.7", reviews: "58,340", cat: "Shinto Shrine • Shibuya", desc: "Serene forested sanctuary dedicated to Emperor Meiji and Empress Shoken.", hours: "Open • Sunrise–Sunset", coord: "35.676° N", img: "" },
-            { name: "Tokyo Tower", rating: "4.5", reviews: "76,120", cat: "Observation Tower • Minato", desc: "333-meter communications and observation landmark inspired by the Eiffel Tower.", hours: "Open • Closes 22:30", coord: "35.658° N", img: "" },
-            { name: "Imperial Palace", rating: "4.5", reviews: "41,890", cat: "Historic Grounds • Chiyoda", desc: "Primary residence of the Emperor of Japan surrounded by Edo-era stone moats and gardens.", hours: "East Gardens 09:00–16:00", coord: "35.685° N", img: "" }
-          ]
-        },
-        "New York": {
-          country: "United States • 40.71° N, 74.01° W",
-          tempC: 4, feelsC: 0, condition: "Brisk & Breezy", icon: "air",
-          wind: "24 km/h NW", humidity: "58%", precip: "15% • 0.1 mm",
-          updated: "Brisk & Breezy • Updated Dec 14, 08:00 EST",
-          hourly: [
-            { t: "Now", ic: "partly_cloudy_day", c: 4, p: "15%" },
-            { t: "11:00", ic: "wb_sunny", c: 6, p: "10%" },
-            { t: "14:00", ic: "wb_sunny", c: 7, p: "5%" },
-            { t: "17:00", ic: "nights_stay", c: 5, p: "5%" },
-            { t: "20:00", ic: "nights_stay", c: 3, p: "10%" },
-            { t: "23:00", ic: "cloud", c: 2, p: "15%" },
-            { t: "02:00", ic: "cloud", c: 1, p: "20%" },
-            { t: "05:00", ic: "cloud", c: 1, p: "20%" }
-          ],
-          daily: [
-            { d: "Today", ic: "partly_cloudy_day", p: "15%", lo: 1, hi: 7 },
-            { d: "Tue", ic: "wb_sunny", p: "5%", lo: 0, hi: 6 },
-            { d: "Wed", ic: "cloud", p: "30%", lo: 2, hi: 8 },
-            { d: "Thu", ic: "rainy", p: "60%", lo: 3, hi: 7 },
-            { d: "Fri", ic: "wb_sunny", p: "10%", lo: -1, hi: 5 }
-          ],
-          landmarks: [
-            { name: "Statue of Liberty", rating: "4.7", reviews: "108,400", cat: "National Monument • NY Harbor", desc: "Colossal neoclassical copper sculpture gifted by France on Liberty Island.", hours: "Open • Ferries 09:00–17:00", coord: "40.689° N", img: "" },
-            { name: "Central Park", rating: "4.8", reviews: "264,100", cat: "Urban Park • Manhattan", desc: "843-acre landscaped park featuring Bethesda Terrace, Bow Bridge, and lakes.", hours: "Open • 06:00–01:00", coord: "40.782° N", img: "" },
-            { name: "Empire State Building", rating: "4.7", reviews: "114,750", cat: "Art Deco Skyscraper • Midtown", desc: "102-story 1931 architectural icon with open-air 86th-floor observatory.", hours: "Open • Closes 00:00", coord: "40.748° N", img: "" },
-            { name: "Brooklyn Bridge", rating: "4.8", reviews: "92,300", cat: "Historic Bridge • East River", desc: "1883 hybrid cable-stayed suspension bridge linking Manhattan and Brooklyn.", hours: "Open 24 Hours", coord: "40.706° N", img: "" }
-          ]
+  (function () {
+    /* ------------------------------------------------------------------ *
+     * Mobile navigation
+     * ------------------------------------------------------------------ */
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileBtn && mobileNav) {
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
         }
+      });
+    }
+
+    /* ------------------------------------------------------------------ *
+     * Preset city dataset (offline / no-API-key fallback)
+     * ------------------------------------------------------------------ */
+    const CITIES = {
+      "London": {
+        country: "United Kingdom • 51.51° N, 0.13° W",
+        tempC: 11, feelsC: 9, condition: "Mostly Cloudy", icon: "partly_cloudy_day",
+        wind: "18 km/h WSW", humidity: "76%", precip: "20% • 0.4 mm",
+        updated: "Mostly Cloudy • Updated Dec 14, 13:00 GMT",
+        hourly: [
+          { t: "Now", ic: "partly_cloudy_day", c: 11, p: "20%" },
+          { t: "15:00", ic: "cloud", c: 11, p: "25%" },
+          { t: "18:00", ic: "rainy", c: 9, p: "55%" },
+          { t: "21:00", ic: "rainy", c: 8, p: "45%" },
+          { t: "00:00", ic: "nights_stay", c: 7, p: "15%" },
+          { t: "03:00", ic: "cloud", c: 6, p: "10%" },
+          { t: "06:00", ic: "wb_twilight", c: 7, p: "10%" },
+          { t: "09:00", ic: "wb_sunny", c: 10, p: "5%" }
+        ],
+        daily: [
+          { d: "Today", ic: "partly_cloudy_day", p: "20%", lo: 6, hi: 11 },
+          { d: "Tue", ic: "wb_sunny", p: "5%", lo: 5, hi: 12 },
+          { d: "Wed", ic: "rainy", p: "65%", lo: 7, hi: 10 },
+          { d: "Thu", ic: "cloud", p: "30%", lo: 6, hi: 11 },
+          { d: "Fri", ic: "partly_cloudy_day", p: "15%", lo: 5, hi: 12 }
+        ],
+        landmarks: [
+          { name: "Tower of London", rating: "4.7", reviews: "68,420", cat: "Historic Fortress • Tower Hill", desc: "11th-century royal fortress on the north bank of the Thames housing the Crown Jewels.", hours: "Open • Closes 16:30", coord: "51.508° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrDGb0XTa6VWQzWS-GFJYY3qh9p13ZXmxwKbHOdtM2KZyvpnCIHDwAE45v-epS1rY-nnT8GDuM2w_418Tg5s5xNfLqsG6fFEp-9Y1X0hi8omQwFhECqY6w8IPAAXNlMekGMx7r53CeHLuPSzSbp_UqNSBdy6tTwFrCTdofdauZdLqbnFcfUYe589exQtYjAVGsAk-iGFLD8L87aIGOon8eCVvGu-l05cAXVBDdtMFjG0_8qGYWTt24Ey_hK4fLxr4P8" },
+          { name: "British Museum", rating: "4.8", reviews: "142,150", cat: "National Museum • Bloomsbury", desc: "Iconic public institution showcasing two million years of human history and world artifacts.", hours: "Open • Free Entry", coord: "51.519° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrD_GFEl7yaPjacjVzoEsYUzPo2WzbnnFwX7s3GVLjV_CeaZ_Edwonx9SGv-T54hnSXP2IsTh_kXPp1kXLnecvvoi0u2PJlHHqWPUZhq--ztXVZdmNka7EWfybBDxfo-zuLKk4LLagBQt3t8nWtwI96U7dgd6PMY-CaRa9Yyu482Tl9zMATDvHtNtU5-ESG38XY4jQuk8Z7XCf9UQsVwDQTa0omLam4BSlNiRA11PLZQiGy3C_dU_4cPsKkyJDDFDn59wA" },
+          { name: "Buckingham Palace", rating: "4.6", reviews: "184,900", cat: "Royal Palace • Westminster", desc: "Official London residence of the British monarch, famed for its neoclassical facade and gardens.", hours: "Exterior View Daily", coord: "51.501° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrD43tftWNYSM9MG54y5Ro2bpP7Lttp_F-mdUF3l_QrZ20QJ0Mg4nnE-7w5p7lgXgGXwyw38e7Ylm1E1O9qCvUVW7aM6U4u0B0U48EcOTaXmmE04AuZkqJl3gqt7t6YTeTUtXrMZz81um5JVAv6BcvwbkwHTx-DnCV9JLvAkjzx0-WP-TDeerIfthcQm-pS7Lbv77gFwogj-ik-xSTorfeSI6PASt9d6lLtAXXtE0ocmavK0wJF-U2lxsvEWmAIYsTm5_hT1" },
+          { name: "Westminster Abbey", rating: "4.8", reviews: "52,310", cat: "Gothic Abbey • Parliament Sq", desc: "UNESCO World Heritage church and historic coronation venue dating back over a millennium.", hours: "Open • Closes 15:30", coord: "51.499° N", img: "https://lh3.googleusercontent.com/aida/ALJJyrDHygYwV-wIY7OCwvmcd5B5zKNS0yfMibRx5osFt8A3CAaTywXGFTtOFDOPf-ttbsVFmbGn4QTe4kIfDhLuDoF1qWqHL8giAJv3AHt6nMsUXrG1HXcDoBf0uuZPpIeWM5i2cDhAxx0npc0H8mTJA-WLatw28dAhWr6q5w-spv63H7zSfdtaO-5t3AIlKOgwevOlZYBOoX84AbdMiWSV5jqHdDUrCm_3y4UX4YWYsr3d4LDgDQrZlBRbJeBlrs4UFqRk_rf1jw" }
+        ]
+      },
+      "Paris": {
+        country: "France • 48.86° N, 2.35° E",
+        tempC: 10, feelsC: 8, condition: "Clear & Crisp", icon: "wb_sunny",
+        wind: "14 km/h NW", humidity: "68%", precip: "10% • 0.0 mm",
+        updated: "Clear & Crisp • Updated Dec 14, 14:00 CET",
+        hourly: [
+          { t: "Now", ic: "wb_sunny", c: 10, p: "10%" },
+          { t: "16:00", ic: "partly_cloudy_day", c: 9, p: "10%" },
+          { t: "19:00", ic: "nights_stay", c: 7, p: "5%" },
+          { t: "22:00", ic: "nights_stay", c: 5, p: "5%" },
+          { t: "01:00", ic: "nights_stay", c: 4, p: "10%" },
+          { t: "04:00", ic: "cloud", c: 4, p: "15%" },
+          { t: "07:00", ic: "wb_twilight", c: 5, p: "10%" },
+          { t: "10:00", ic: "wb_sunny", c: 8, p: "5%" }
+        ],
+        daily: [
+          { d: "Today", ic: "wb_sunny", p: "10%", lo: 4, hi: 10 },
+          { d: "Tue", ic: "partly_cloudy_day", p: "15%", lo: 5, hi: 11 },
+          { d: "Wed", ic: "cloud", p: "25%", lo: 6, hi: 10 },
+          { d: "Thu", ic: "rainy", p: "55%", lo: 5, hi: 9 },
+          { d: "Fri", ic: "wb_sunny", p: "10%", lo: 4, hi: 11 }
+        ],
+        landmarks: [
+          { name: "Eiffel Tower", rating: "4.7", reviews: "392,410", cat: "Historic Monument • Champ de Mars", desc: "1889 wrought-iron lattice tower rising above the Seine with panoramic city decks.", hours: "Open • Closes 23:45", coord: "48.858° N", img: "" },
+          { name: "Louvre Museum", rating: "4.7", reviews: "312,800", cat: "Art Museum • 1st Arr.", desc: "Former royal palace housing the Mona Lisa and over 35,000 classical works.", hours: "Open • Closes 18:00", coord: "48.860° N", img: "" },
+          { name: "Notre-Dame de Paris", rating: "4.8", reviews: "118,500", cat: "Gothic Cathedral • Île de la Cité", desc: "12th-century French Gothic cathedral celebrated for its flying buttresses and rose windows.", hours: "Open • Daily", coord: "48.853° N", img: "" },
+          { name: "Arc de Triomphe", rating: "4.7", reviews: "215,900", cat: "Triumphal Arch • Champs-Élysées", desc: "Neoclassical monument honoring French victories at the center of Place Charles de Gaulle.", hours: "Open • Closes 22:30", coord: "48.873° N", img: "" }
+        ]
+      },
+      "Tokyo": {
+        country: "Japan • 35.68° N, 139.77° E",
+        tempC: 13, feelsC: 12, condition: "Clear Night", icon: "nights_stay",
+        wind: "11 km/h NNE", humidity: "52%", precip: "0% • 0.0 mm",
+        updated: "Clear Night • Updated Dec 14, 22:00 JST",
+        hourly: [
+          { t: "Now", ic: "nights_stay", c: 13, p: "0%" },
+          { t: "01:00", ic: "nights_stay", c: 11, p: "0%" },
+          { t: "04:00", ic: "nights_stay", c: 9, p: "5%" },
+          { t: "07:00", ic: "wb_sunny", c: 10, p: "5%" },
+          { t: "10:00", ic: "wb_sunny", c: 14, p: "0%" },
+          { t: "13:00", ic: "wb_sunny", c: 16, p: "0%" },
+          { t: "16:00", ic: "partly_cloudy_day", c: 14, p: "5%" },
+          { t: "19:00", ic: "nights_stay", c: 12, p: "5%" }
+        ],
+        daily: [
+          { d: "Today", ic: "wb_sunny", p: "0%", lo: 8, hi: 16 },
+          { d: "Tue", ic: "wb_sunny", p: "5%", lo: 7, hi: 15 },
+          { d: "Wed", ic: "partly_cloudy_day", p: "15%", lo: 8, hi: 14 },
+          { d: "Thu", ic: "wb_sunny", p: "5%", lo: 6, hi: 14 },
+          { d: "Fri", ic: "wb_sunny", p: "0%", lo: 7, hi: 15 }
+        ],
+        landmarks: [
+          { name: "Senso-ji Temple", rating: "4.6", reviews: "94,200", cat: "Buddhist Temple • Asakusa", desc: "Tokyo's oldest Buddhist temple, founded in 645 AD and reached via Kaminarimon Gate.", hours: "Grounds Open 24h", coord: "35.714° N", img: "" },
+          { name: "Meiji Jingu Shrine", rating: "4.7", reviews: "58,340", cat: "Shinto Shrine • Shibuya", desc: "Serene forested sanctuary dedicated to Emperor Meiji and Empress Shoken.", hours: "Open • Sunrise–Sunset", coord: "35.676° N", img: "" },
+          { name: "Tokyo Tower", rating: "4.5", reviews: "76,120", cat: "Observation Tower • Minato", desc: "333-meter communications and observation landmark inspired by the Eiffel Tower.", hours: "Open • Closes 22:30", coord: "35.658° N", img: "" },
+          { name: "Imperial Palace", rating: "4.5", reviews: "41,890", cat: "Historic Grounds • Chiyoda", desc: "Primary residence of the Emperor of Japan surrounded by Edo-era stone moats and gardens.", hours: "East Gardens 09:00–16:00", coord: "35.685° N", img: "" }
+        ]
+      },
+      "New York": {
+        country: "United States • 40.71° N, 74.01° W",
+        tempC: 4, feelsC: 0, condition: "Brisk & Breezy", icon: "air",
+        wind: "24 km/h NW", humidity: "58%", precip: "15% • 0.1 mm",
+        updated: "Brisk & Breezy • Updated Dec 14, 08:00 EST",
+        hourly: [
+          { t: "Now", ic: "partly_cloudy_day", c: 4, p: "15%" },
+          { t: "11:00", ic: "wb_sunny", c: 6, p: "10%" },
+          { t: "14:00", ic: "wb_sunny", c: 7, p: "5%" },
+          { t: "17:00", ic: "nights_stay", c: 5, p: "5%" },
+          { t: "20:00", ic: "nights_stay", c: 3, p: "10%" },
+          { t: "23:00", ic: "cloud", c: 2, p: "15%" },
+          { t: "02:00", ic: "cloud", c: 1, p: "20%" },
+          { t: "05:00", ic: "cloud", c: 1, p: "20%" }
+        ],
+        daily: [
+          { d: "Today", ic: "partly_cloudy_day", p: "15%", lo: 1, hi: 7 },
+          { d: "Tue", ic: "wb_sunny", p: "5%", lo: 0, hi: 6 },
+          { d: "Wed", ic: "cloud", p: "30%", lo: 2, hi: 8 },
+          { d: "Thu", ic: "rainy", p: "60%", lo: 3, hi: 7 },
+          { d: "Fri", ic: "wb_sunny", p: "10%", lo: -1, hi: 5 }
+        ],
+        landmarks: [
+          { name: "Statue of Liberty", rating: "4.7", reviews: "108,400", cat: "National Monument • NY Harbor", desc: "Colossal neoclassical copper sculpture gifted by France on Liberty Island.", hours: "Open • Ferries 09:00–17:00", coord: "40.689° N", img: "" },
+          { name: "Central Park", rating: "4.8", reviews: "264,100", cat: "Urban Park • Manhattan", desc: "843-acre landscaped park featuring Bethesda Terrace, Bow Bridge, and lakes.", hours: "Open • 06:00–01:00", coord: "40.782° N", img: "" },
+          { name: "Empire State Building", rating: "4.7", reviews: "114,750", cat: "Art Deco Skyscraper • Midtown", desc: "102-story 1931 architectural icon with open-air 86th-floor observatory.", hours: "Open • Closes 00:00", coord: "40.748° N", img: "" },
+          { name: "Brooklyn Bridge", rating: "4.8", reviews: "92,300", cat: "Historic Bridge • East River", desc: "1883 hybrid cable-stayed suspension bridge linking Manhattan and Brooklyn.", hours: "Open 24 Hours", coord: "40.706° N", img: "" }
+        ]
+      }
+    };
+
+    const CITY_COORDS = {
+      "London": { lat: 51.5074, lon: -0.1278 },
+      "Paris": { lat: 48.8566, lon: 2.3522 },
+      "Tokyo": { lat: 35.6762, lon: 139.6503 },
+      "New York": { lat: 40.7128, lon: -74.0060 }
+    };
+
+    /* ------------------------------------------------------------------ *
+     * OpenWeatherMap configuration
+     * ------------------------------------------------------------------ */
+    const OWM_BASE_URL = "https://api.openweathermap.org/data/2.5";
+    const OWM_API_KEY = ""; // Add your OpenWeatherMap API key for live remote queries
+
+    /* ------------------------------------------------------------------ *
+     * State
+     * ------------------------------------------------------------------ */
+    let activeCity = "London";
+    let activeWeatherData = null;
+    let unit = "C";
+
+    let map = null;
+    let marker = null;
+    let lastMarkerInfo = null;   // { lat, lon, label, tempC, condition }
+    let mapRequestId = 0;        // guards against out-of-order map-click responses
+
+    /* ------------------------------------------------------------------ *
+     * Small formatting helpers
+     * ------------------------------------------------------------------ */
+    const fmtTemp = (c) => unit === "C" ? `${c}°C` : `${Math.round(c * 9 / 5 + 32)}°F`;
+    const fmtShort = (c) => unit === "C" ? `${c}°` : `${Math.round(c * 9 / 5 + 32)}°`;
+    const fmtCoord = (lat, lon) => `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(4)}° ${lon >= 0 ? 'E' : 'W'}`;
+
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+
+    function mapOwmIcon(code) {
+      if (!code) return "partly_cloudy_day";
+      if (code.startsWith("01")) return code.endsWith("n") ? "nights_stay" : "wb_sunny";
+      if (code.startsWith("02")) return "partly_cloudy_day";
+      if (code.startsWith("03") || code.startsWith("04")) return "cloud";
+      if (code.startsWith("09") || code.startsWith("10")) return "rainy";
+      if (code.startsWith("11")) return "thunderstorm";
+      if (code.startsWith("13")) return "weather_snowy";
+      return "cloud";
+    }
+
+    function degToCompass(deg) {
+      const dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+      return dirs[Math.round(((deg || 0) % 360) / 22.5) % 16];
+    }
+
+    function nearestCityKey(lat, lon) {
+      let nearest = "London";
+      let minDist = Infinity;
+      Object.entries(CITY_COORDS).forEach(([key, coords]) => {
+        const dist = Math.hypot(coords.lat - lat, coords.lon - lon);
+        if (dist < minDist) {
+          minDist = dist;
+          nearest = key;
+        }
+      });
+      return nearest;
+    }
+
+    /* ------------------------------------------------------------------ *
+     * Marker / popup handling
+     * ------------------------------------------------------------------ */
+    function buildPopupHtml(cityLabel, tempC, condition) {
+      const label = escapeHtml(cityLabel || "Selected location");
+      const hasTemp = typeof tempC === "number" && isFinite(tempC);
+      if (!hasTemp) return `<strong>${label}</strong>`;
+      const condSuffix = condition ? ` • ${escapeHtml(condition)}` : "";
+      return `<strong>${label}</strong><br>${fmtTemp(tempC)}${condSuffix}`;
+    }
+
+    /**
+     * Moves the map pin to (lat, lon) and shows the location + temperature
+     * in the marker popup. Safe to call before the map has been created.
+     */
+    function updateMapMarker(lat, lon, cityLabel, tempC, condition, zoom) {
+      lastMarkerInfo = {
+        lat,
+        lon,
+        label: cityLabel,
+        tempC: (typeof tempC === "number" && isFinite(tempC)) ? tempC : null,
+        condition: condition || null
       };
 
-      const CITY_COORDS = {
-        "London": { lat: 51.5074, lon: -0.1278 },
-        "Paris": { lat: 48.8566, lon: 2.3522 },
-        "Tokyo": { lat: 35.6762, lon: 139.6503 },
-        "New York": { lat: 40.7128, lon: -74.0060 }
-      };
+      if (!map) return;
 
-      // OpenWeatherMap API configuration (https://api.openweathermap.org/data/2.5/...)
-      const OWM_BASE_URL = "https://api.openweathermap.org/data/2.5";
-      const OWM_API_KEY = ""; // Add your OpenWeatherMap API key for live remote queries
+      const latlng = [lat, lon];
+      const popupHtml = buildPopupHtml(lastMarkerInfo.label, lastMarkerInfo.tempC, lastMarkerInfo.condition);
 
-      let activeCity = "London";
-      let activeWeatherData = null;
-      let unit = "C";
-
-      const fmtTemp = (c) => unit === "C" ? `${c}°C` : `${Math.round(c * 9 / 5 + 32)}°F`;
-      const fmtShort = (c) => unit === "C" ? `${c}°` : `${Math.round(c * 9 / 5 + 32)}°`;
-      const fmtCoord = (lat, lon) => `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(4)}° ${lon >= 0 ? 'E' : 'W'}`;
-
-      function mapOwmIcon(code) {
-        if (!code) return "partly_cloudy_day";
-        if (code.startsWith("01")) return code.endsWith("n") ? "nights_stay" : "wb_sunny";
-        if (code.startsWith("02")) return "partly_cloudy_day";
-        if (code.startsWith("03") || code.startsWith("04")) return "cloud";
-        if (code.startsWith("09") || code.startsWith("10")) return "rainy";
-        if (code.startsWith("11")) return "thunderstorm";
-        if (code.startsWith("13")) return "weather_snowy";
-        return "cloud";
+      if (marker) {
+        marker.setLatLng(latlng);
+        marker.setPopupContent(popupHtml);
+      } else {
+        marker = L.marker(latlng).addTo(map);
+        marker.bindPopup(popupHtml);
       }
+      marker.openPopup();
 
-      function degToCompass(deg) {
-        const dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
-        return dirs[Math.round(((deg || 0) % 360) / 22.5) % 16];
-      }
-
-      // Initialize Leaflet Map with Google Maps Tile Layer
-      let map = null;
-      let marker = null;
-      if (typeof L !== "undefined" && document.getElementById("map")) {
-        map = L.map("map", { zoomControl: true, scrollWheelZoom: false }).setView([51.5074, -0.1278], 11);
-        L.tileLayer("https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
-          maxZoom: 20,
-          subdomains: ["mt0", "mt1", "mt2", "mt3"],
-          attribution: "&copy; Google Maps"
-        }).addTo(map);
-        marker = L.marker([51.5074, -0.1278]).addTo(map);
-        marker.bindPopup(`<strong>London</strong><br>11°C • Mostly Cloudy`).openPopup();
-
-        map.on('click', (e) => {
-  const { lat, lng } = e.latlng;
-  fetchWeatherByCoords(lat, lng);
-});
-
-
-        async function fetchWeatherByCoords(lat, lon, fallbackName = null) {
-  try {
-    // 1. Fetch Current Weather by Coordinates
-    const currentUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}&units=metric`;
-    const res = await fetch(currentUrl);
-    if (!res.ok) throw new Error('Failed to fetch location weather');
-    const data = await res.json();
-
-    // Use API city/area name, or fallback to coordinates if clicked over an ocean/remote area
-    const locationName = data.name || fallbackName || `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
-
-    // 2. Update UI & Move Map Marker
-    applyLiveWeatherData(data, locationName, lat, lon);
-    updateMapMarker(lat, lon, locationName, Math.round(data.main.temp));
-
-    // 3. Fetch 5-Day / Hourly Forecast for the clicked spot
-    const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}&units=metric`;
-    const fRes = await fetch(forecastUrl);
-    if (fRes.ok) {
-      const fData = await fRes.json();
-      if (typeof applyLiveForecastData === 'function') {
-        applyLiveForecastData(fData);
+      const targetZoom = typeof zoom === "number" ? zoom : map.getZoom();
+      try {
+        map.flyTo(latlng, targetZoom, { duration: 0.7 });
+      } catch (err) {
+        map.setView(latlng, targetZoom);
       }
     }
-  } catch (err) {
-    console.error('Map click weather error:', err);
-  }
-}
 
-        function updateMapMarker(lat, lon, cityLabel, temp = null) {
-  if (!map) return;
-  const popupText = temp !== null 
-    ? `<b>${cityLabel}</b><br>${temp}°${currentUnit === 'imperial' ? 'F' : 'C'}` 
-    : `<b>${cityLabel}</b>`;
+    /** Called by applyWeatherToUI whenever the active city changes. */
+    function updateMapView(lat, lon, cityLabel, tempC, condition) {
+      const coordsEl = document.getElementById("map-coords-label");
+      if (coordsEl) coordsEl.textContent = fmtCoord(lat, lon);
+      updateMapMarker(lat, lon, cityLabel, tempC, condition, 11);
+    }
 
-  if (marker) {
-    marker.setLatLng([lat, lon]).setPopupContent(popupText).openPopup();
-  } else {
-    marker = L.marker([lat, lon]).addTo(map).bindPopup(popupText).openPopup();
-  }
-  map.flyTo([lat, lon], map.getZoom(), { duration: 0.7 });
-}
+    /* ------------------------------------------------------------------ *
+     * Leaflet map bootstrap
+     * ------------------------------------------------------------------ */
+    if (typeof L !== "undefined" && document.getElementById("map")) {
+      map = L.map("map", { zoomControl: true, scrollWheelZoom: false }).setView([51.5074, -0.1278], 11);
 
+      L.tileLayer("https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+        maxZoom: 20,
+        subdomains: ["mt0", "mt1", "mt2", "mt3"],
+        attribution: "&copy; Google Maps"
+      }).addTo(map);
 
+      marker = L.marker([51.5074, -0.1278]).addTo(map);
+      marker.bindPopup(buildPopupHtml("London", CITIES.London.tempC, CITIES.London.condition)).openPopup();
+
+      // Click anywhere on the map -> fetch live weather for those coordinates
+      map.on("click", (e) => {
+        fetchWeatherByCoords(e.latlng.lat, e.latlng.lng);
+      });
+    }
+
+    /* ------------------------------------------------------------------ *
+     * Core UI renderer
+     * ------------------------------------------------------------------ */
+    function applyWeatherToUI(cityLabel, data, lat, lon) {
+      activeCity = cityLabel;
+      activeWeatherData = { cityLabel, data, lat, lon };
+
+      const cityNameEl = document.getElementById('city-name');
+      if (cityNameEl) cityNameEl.textContent = cityLabel;
+      const landmarksLabelEl = document.getElementById('landmarks-city-label');
+      if (landmarksLabelEl) landmarksLabelEl.textContent = cityLabel;
+      const countryEl = document.getElementById('city-country');
+      if (countryEl) countryEl.textContent = data.country;
+      const tempEl = document.getElementById('current-temp');
+      if (tempEl) tempEl.textContent = fmtTemp(data.tempC);
+      const condEl = document.getElementById('current-condition');
+      if (condEl) condEl.textContent = data.condition;
+      const iconEl = document.getElementById('current-icon');
+      if (iconEl) iconEl.textContent = data.icon;
+
+      const updatedEl = document.getElementById('weather-updated');
+      if (updatedEl) {
+        updatedEl.innerHTML = `${escapeHtml(data.condition)} • Feels like <span id="feels-like-temp" class="tabular-nums">${fmtTemp(data.feelsC)}</span> • ${escapeHtml(data.updated.split('• ').pop())}`;
       }
+      const windEl = document.getElementById('metric-wind');
+      if (windEl) windEl.textContent = data.wind;
+      const humidityEl = document.getElementById('metric-humidity');
+      if (humidityEl) humidityEl.textContent = data.humidity;
+      const precipEl = document.getElementById('metric-precip');
+      if (precipEl) precipEl.textContent = data.precip;
 
-      function updateMapView(lat, lon, cityLabel, tempC, condition) {
-        const coordsEl = document.getElementById("map-coords-label");
-        if (coordsEl) coordsEl.textContent = fmtCoord(lat, lon);
-        if (map && marker) {
-          map.flyTo([lat, lon], 11, { duration: 0.7 });
-          marker.setLatLng([lat, lon]);
-          marker.bindPopup(`<strong>${cityLabel}</strong><br>${fmtTemp(tempC)} • ${condition}`).openPopup();
-        }
-      }
-
-      function applyWeatherToUI(cityLabel, data, lat, lon) {
-        activeCity = cityLabel;
-        activeWeatherData = { cityLabel, data, lat, lon };
-
-        document.getElementById('city-name').textContent = cityLabel;
-        document.getElementById('landmarks-city-label').textContent = cityLabel;
-        document.getElementById('city-country').textContent = data.country;
-        document.getElementById('current-temp').textContent = fmtTemp(data.tempC);
-        document.getElementById('current-condition').textContent = data.condition;
-        document.getElementById('current-icon').textContent = data.icon;
-        document.getElementById('weather-updated').innerHTML = `${data.condition} • Feels like <span id="feels-like-temp" class="tabular-nums">${fmtTemp(data.feelsC)}</span> • ${data.updated.split('• ').pop()}`;
-        document.getElementById('metric-wind').textContent = data.wind;
-        document.getElementById('metric-humidity').textContent = data.humidity;
-        document.getElementById('metric-precip').textContent = data.precip;
-
-        // Hourly Timeline
-        const hourlyGrid = document.getElementById('hourly-grid');
+      // Hourly timeline
+      const hourlyGrid = document.getElementById('hourly-grid');
+      if (hourlyGrid) {
         hourlyGrid.innerHTML = data.hourly.map((h, idx) => `
           <div class="rounded-md ${idx === 0 ? 'bg-surface-container-highest border-primary' : 'bg-surface-container-high border-outline-variant'} border p-gutter-sm flex flex-col items-center gap-gutter-xs text-center">
-            <span class="font-mono text-mono-sm ${idx === 0 ? 'text-primary' : 'text-on-surface-variant'}">${h.t}</span>
+            <span class="font-mono text-mono-sm ${idx === 0 ? 'text-primary' : 'text-on-surface-variant'}">${escapeHtml(h.t)}</span>
             <span class="material-symbols-outlined text-headline-md ${h.ic === 'wb_sunny' || h.ic === 'wb_twilight' ? 'text-tertiary' : 'text-primary'}" aria-hidden="true">${h.ic}</span>
             <span class="font-mono text-mono-md text-on-surface tabular-nums">${fmtShort(h.c)}</span>
-            <span class="font-label text-label-md text-on-surface-variant tabular-nums">${h.p}</span>
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums">${escapeHtml(h.p)}</span>
           </div>
         `).join('');
+      }
 
-        // 5-Day Forecast
-        const fiveDay = document.getElementById('five-day-list');
+      // 5-day forecast
+      const fiveDay = document.getElementById('five-day-list');
+      if (fiveDay) {
         fiveDay.innerHTML = data.daily.map(d => `
           <div class="rounded-md bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-            <span class="font-label text-label-lg text-on-surface w-20">${d.d}</span>
+            <span class="font-label text-label-lg text-on-surface w-20">${escapeHtml(d.d)}</span>
             <div class="flex items-center gap-gutter-xs ${d.ic === 'wb_sunny' ? 'text-tertiary' : 'text-primary'}">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">${d.ic}</span>
-              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${d.p}</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${escapeHtml(d.p)}</span>
             </div>
             <span class="font-mono text-mono-md text-on-surface tabular-nums">${fmtShort(d.lo)} / ${fmtShort(d.hi)}</span>
           </div>
         `).join('');
+      }
 
-        // Landmarks
-        const lmGrid = document.getElementById('landmarks-grid');
+      // Landmarks
+      const lmGrid = document.getElementById('landmarks-grid');
+      if (lmGrid) {
         lmGrid.innerHTML = data.landmarks.map(l => `
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
             ${l.img
-              ? `<img src="${l.img}" alt="${l.name} landmark in ${cityLabel}" class="w-full h-44 object-cover">`
+              ? `<img src="${l.img}" alt="${escapeHtml(l.name)} landmark in ${escapeHtml(cityLabel)}" class="w-full h-44 object-cover">`
               : `<div class="w-full h-44 bg-surface-container-high border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-xs text-primary">
                    <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance</span>
-                   <span class="font-mono text-mono-sm text-on-surface-variant">${cityLabel.toUpperCase()} LANDMARK</span>
+                   <span class="font-mono text-mono-sm text-on-surface-variant">${escapeHtml(cityLabel.toUpperCase())} LANDMARK</span>
                  </div>`
             }
             <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
               <div class="flex flex-col gap-gutter-xs">
-                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">${l.name}</h3>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">${escapeHtml(l.name)}</h3>
                 <div class="flex items-center gap-gutter-xs">
-                  <span class="font-mono text-mono-sm text-on-surface tabular-nums">${l.rating}</span>
-                  <span class="flex items-center text-tertiary" aria-label="${l.rating} out of 5 stars">
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums">${escapeHtml(l.rating)}</span>
+                  <span class="flex items-center text-tertiary" aria-label="${escapeHtml(l.rating)} out of 5 stars">
                     <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
                     <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
                     <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
                     <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
                     <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star_half</span>
                   </span>
-                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">(${l.reviews})</span>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">(${escapeHtml(l.reviews)})</span>
                 </div>
-                <p class="font-label text-label-md text-primary" data-design-text-token="label-md">${l.cat}</p>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">${l.desc}</p>
+                <p class="font-label text-label-md text-primary" data-design-text-token="label-md">${escapeHtml(l.cat)}</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">${escapeHtml(l.desc)}</p>
               </div>
               <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
-                <span class="font-label text-label-md text-on-surface-variant">${l.hours}</span>
-                <span class="font-mono text-mono-sm text-primary">${l.coord}</span>
+                <span class="font-label text-label-md text-on-surface-variant">${escapeHtml(l.hours)}</span>
+                <span class="font-mono text-mono-sm text-primary">${escapeHtml(l.coord)}</span>
               </div>
             </div>
           </article>
         `).join('');
-
-        // Chip active state
-        document.querySelectorAll('.city-chip').forEach(btn => {
-          const isMatch = btn.dataset.cityBtn.toLowerCase() === cityLabel.toLowerCase();
-          btn.className = isMatch
-            ? "city-chip px-gutter-md py-1.5 rounded-full bg-surface-container-high text-primary border border-primary font-label text-label-md transition-colors duration-state-change"
-            : "city-chip px-gutter-md py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change";
-        });
-
-        updateMapView(lat, lon, cityLabel, data.tempC, data.condition);
       }
 
-      async function fetchOpenWeather(queryParams, fallbackKey) {
-        if (OWM_API_KEY) {
-          try {
-            const [curRes, fcRes] = await Promise.all([
-              fetch(`${OWM_BASE_URL}/weather?${queryParams}&units=metric&appid=${OWM_API_KEY}`),
-              fetch(`${OWM_BASE_URL}/forecast?${queryParams}&units=metric&appid=${OWM_API_KEY}`)
-            ]);
-            if (curRes.ok && fcRes.ok) {
-              const cur = await curRes.json();
-              const fc = await fcRes.json();
-              const cityLabel = cur.name || fallbackKey;
-              const lat = cur.coord.lat;
-              const lon = cur.coord.lon;
-              const hourly = fc.list.slice(0, 8).map((item, idx) => ({
-                t: idx === 0 ? "Now" : new Date(item.dt * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }),
-                ic: mapOwmIcon(item.weather[0]?.icon),
-                c: Math.round(item.main.temp),
-                p: `${Math.round((item.pop || 0) * 100)}%`
-              }));
-              const daysMap = {};
-              fc.list.forEach(item => {
-                const dKey = new Date(item.dt * 1000).toLocaleDateString([], { weekday: "short" });
-                if (!daysMap[dKey]) daysMap[dKey] = { d: dKey, ic: mapOwmIcon(item.weather[0]?.icon), pop: 0, lo: item.main.temp_min, hi: item.main.temp_max };
-                daysMap[dKey].lo = Math.min(daysMap[dKey].lo, item.main.temp_min);
-                daysMap[dKey].hi = Math.max(daysMap[dKey].hi, item.main.temp_max);
-                daysMap[dKey].pop = Math.max(daysMap[dKey].pop, Math.round((item.pop || 0) * 100));
-              });
-              const daily = Object.values(daysMap).slice(0, 5).map((d, i) => ({
-                d: i === 0 ? "Today" : d.d, ic: d.ic, p: `${d.pop}%`, lo: Math.round(d.lo), hi: Math.round(d.hi)
-              }));
-              const rainMm = cur.rain?.["1h"] || cur.rain?.["3h"] || 0;
-              const popNow = hourly[0]?.p || "0%";
-              const matchedPreset = CITIES[Object.keys(CITIES).find(k => k.toLowerCase() === cityLabel.toLowerCase()) || "London"];
-              applyWeatherToUI(cityLabel, {
-                country: `${cur.sys?.country || "Global"} • ${fmtCoord(lat, lon)}`,
-                tempC: Math.round(cur.main.temp),
-                feelsC: Math.round(cur.main.feels_like),
-                condition: cur.weather[0]?.description?.replace(/\b\w/g, c => c.toUpperCase()) || "Clear",
-                icon: mapOwmIcon(cur.weather[0]?.icon),
-                wind: `${Math.round((cur.wind?.speed || 0) * 3.6)} km/h ${degToCompass(cur.wind?.deg)}`,
-                humidity: `${cur.main.humidity}%`,
-                precip: `${popNow} • ${rainMm} mm`,
-                updated: `Live • Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
-                hourly,
-                daily,
-                landmarks: matchedPreset.landmarks
-              }, lat, lon);
-              return;
-            }
-          } catch (err) {
-            // Fallback to local city dataset when offline or key unset
-          }
+      // City chip active state
+      document.querySelectorAll('.city-chip').forEach(btn => {
+        const isMatch = btn.dataset.cityBtn.toLowerCase() === cityLabel.toLowerCase();
+        btn.className = isMatch
+          ? "city-chip px-gutter-md py-1.5 rounded-full bg-surface-container-high text-primary border border-primary font-label text-label-md transition-colors duration-state-change"
+          : "city-chip px-gutter-md py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change";
+      });
+
+      updateMapView(lat, lon, cityLabel, data.tempC, data.condition);
+    }
+
+    /* ------------------------------------------------------------------ *
+     * OpenWeatherMap -> internal payload
+     * ------------------------------------------------------------------ */
+    function buildOwmPayload(cur, fc) {
+      const lat = cur.coord?.lat ?? 0;
+      const lon = cur.coord?.lon ?? 0;
+
+      const hourly = (fc?.list || []).slice(0, 8).map((item, idx) => ({
+        t: idx === 0
+          ? "Now"
+          : new Date(item.dt * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }),
+        ic: mapOwmIcon(item.weather?.[0]?.icon),
+        c: Math.round(item.main.temp),
+        p: `${Math.round((item.pop || 0) * 100)}%`
+      }));
+
+      const daysMap = {};
+      (fc?.list || []).forEach(item => {
+        const dKey = new Date(item.dt * 1000).toLocaleDateString([], { weekday: "short" });
+        if (!daysMap[dKey]) {
+          daysMap[dKey] = {
+            d: dKey,
+            ic: mapOwmIcon(item.weather?.[0]?.icon),
+            pop: 0,
+            lo: item.main.temp_min,
+            hi: item.main.temp_max
+          };
         }
-        const key = Object.keys(CITIES).find(k => k.toLowerCase() === fallbackKey.trim().toLowerCase()) || "London";
-        const coords = CITY_COORDS[key] || CITY_COORDS["London"];
-        applyWeatherToUI(key, CITIES[key], coords.lat, coords.lon);
+        daysMap[dKey].lo = Math.min(daysMap[dKey].lo, item.main.temp_min);
+        daysMap[dKey].hi = Math.max(daysMap[dKey].hi, item.main.temp_max);
+        daysMap[dKey].pop = Math.max(daysMap[dKey].pop, Math.round((item.pop || 0) * 100));
+      });
+
+      const daily = Object.values(daysMap).slice(0, 5).map((d, i) => ({
+        d: i === 0 ? "Today" : d.d,
+        ic: d.ic,
+        p: `${d.pop}%`,
+        lo: Math.round(d.lo),
+        hi: Math.round(d.hi)
+      }));
+
+      const rainMm = cur.rain?.["1h"] ?? cur.rain?.["3h"] ?? 0;
+      const popNow = hourly[0]?.p || "0%";
+      const landmarkKey = CITIES[nearestCityKey(lat, lon)] ? nearestCityKey(lat, lon) : "London";
+
+      return {
+        country: `${cur.sys?.country || "Global"} • ${fmtCoord(lat, lon)}`,
+        tempC: Math.round(cur.main.temp),
+        feelsC: Math.round(cur.main.feels_like),
+        condition: (cur.weather?.[0]?.description || "Clear").replace(/\b\w/g, c => c.toUpperCase()),
+        icon: mapOwmIcon(cur.weather?.[0]?.icon),
+        wind: `${Math.round((cur.wind?.speed || 0) * 3.6)} km/h ${degToCompass(cur.wind?.deg)}`,
+        humidity: `${cur.main.humidity}%`,
+        precip: `${popNow} • ${rainMm} mm`,
+        updated: `Live • Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
+        hourly,
+        daily,
+        landmarks: CITIES[landmarkKey].landmarks
+      };
+    }
+
+    /* ------------------------------------------------------------------ *
+     * Weather fetching
+     * ------------------------------------------------------------------ */
+
+    /**
+     * Fetch weather for a named city (or "lat=..&lon=.." query string),
+     * falling back to the bundled preset dataset when no API key is set
+     * or the network request fails.
+     */
+    async function fetchOpenWeather(queryParams, fallbackKey) {
+      const key = Object.keys(CITIES).find(
+        k => k.toLowerCase() === String(fallbackKey).trim().toLowerCase()
+      ) || "London";
+      const presetCoords = CITY_COORDS[key] || CITY_COORDS["London"];
+
+      if (OWM_API_KEY) {
+        try {
+          const [curRes, fcRes] = await Promise.all([
+            fetch(`${OWM_BASE_URL}/weather?${queryParams}&units=metric&appid=${OWM_API_KEY}`),
+            fetch(`${OWM_BASE_URL}/forecast?${queryParams}&units=metric&appid=${OWM_API_KEY}`)
+          ]);
+
+          if (curRes.ok && fcRes.ok) {
+            const cur = await curRes.json();
+            const fc = await fcRes.json();
+            const cityLabel = cur.name || key;
+            const lat = cur.coord?.lat ?? presetCoords.lat;
+            const lon = cur.coord?.lon ?? presetCoords.lon;
+            const payload = buildOwmPayload(cur, fc);
+            applyWeatherToUI(cityLabel, payload, lat, lon);
+            return;
+          }
+        } catch (err) {
+          console.warn('Live weather fetch failed, falling back to preset data.', err);
+        }
       }
 
-      function renderCity(name) {
-        fetchOpenWeather(`q=${encodeURIComponent(name.trim())}`, name);
+      applyWeatherToUI(key, CITIES[key], presetCoords.lat, presetCoords.lon);
+    }
+
+    /**
+     * Map-click / geolocation entry point.
+     * Fetches live weather for arbitrary coordinates; if no API key is
+     * configured (or the request fails) it falls back to the nearest
+     * preset city so the UI always shows something sensible.
+     */
+    async function fetchWeatherByCoords(lat, lon) {
+      const requestId = ++mapRequestId;
+      const fallbackKey = nearestCityKey(lat, lon);
+
+      // Immediate visual feedback: move the pin to where the user clicked.
+      updateMapMarker(lat, lon, fmtCoord(lat, lon), null, null);
+
+      if (OWM_API_KEY) {
+        try {
+          const [curRes, fcRes] = await Promise.all([
+            fetch(`${OWM_BASE_URL}/weather?lat=${lat}&lon=${lon}&units=metric&appid=${OWM_API_KEY}`),
+            fetch(`${OWM_BASE_URL}/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${OWM_API_KEY}`)
+          ]);
+
+          if (curRes.ok && fcRes.ok) {
+            const cur = await curRes.json();
+            const fc = await fcRes.json();
+
+            // Ignore stale responses if the user clicked again while loading.
+            if (requestId !== mapRequestId) return;
+
+            const usedLat = cur.coord?.lat ?? lat;
+            const usedLon = cur.coord?.lon ?? lon;
+            const cityLabel = cur.name || fmtCoord(usedLat, usedLon);
+            const payload = buildOwmPayload(cur, fc);
+
+            applyWeatherToUI(cityLabel, payload, usedLat, usedLon);
+            updateMapMarker(usedLat, usedLon, cityLabel, payload.tempC, payload.condition);
+            return;
+          }
+        } catch (err) {
+          console.warn('Coordinate weather fetch failed, falling back to nearest preset city.', err);
+        }
       }
 
-      function loadWeatherByCoords(lat, lon) {
-        // Find nearest preset city as fallback if OWM_API_KEY is empty
-        let nearest = "London";
-        let minDist = Infinity;
-        Object.entries(CITY_COORDS).forEach(([k, c]) => {
-          const d = Math.hypot(c.lat - lat, c.lon - lon);
-          if (d < minDist) { minDist = d; nearest = k; }
-        });
-        fetchOpenWeather(`lat=${lat}&lon=${lon}`, nearest);
-      }
+      if (requestId !== mapRequestId) return;
 
-      document.getElementById('city-search-form').addEventListener('submit', (e) => {
+      // Fallback: nearest bundled city
+      const coords = CITY_COORDS[fallbackKey] || CITY_COORDS["London"];
+      const preset = CITIES[fallbackKey] || CITIES["London"];
+      applyWeatherToUI(fallbackKey, preset, coords.lat, coords.lon);
+      updateMapMarker(coords.lat, coords.lon, fallbackKey, preset.tempC, preset.condition);
+    }
+
+    function renderCity(name) {
+      fetchOpenWeather(`q=${encodeURIComponent(name.trim())}`, name);
+    }
+
+    function loadWeatherByCoords(lat, lon) {
+      return fetchWeatherByCoords(lat, lon);
+    }
+
+    /* ------------------------------------------------------------------ *
+     * Event wiring
+     * ------------------------------------------------------------------ */
+    const searchForm = document.getElementById('city-search-form');
+    if (searchForm) {
+      searchForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const val = document.getElementById('city-search-input').value;
+        const input = document.getElementById('city-search-input');
+        const val = input ? input.value : "";
         if (val.trim()) renderCity(val);
       });
+    }
 
-      document.querySelectorAll('.city-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('city-search-input').value = btn.dataset.cityBtn;
-          renderCity(btn.dataset.cityBtn);
-        });
+    document.querySelectorAll('.city-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById('city-search-input');
+        if (input) input.value = btn.dataset.cityBtn;
+        renderCity(btn.dataset.cityBtn);
       });
+    });
 
-      const geolocateBtn = document.getElementById('geolocate-btn');
-      if (geolocateBtn && navigator.geolocation) {
-        geolocateBtn.addEventListener('click', () => {
-          navigator.geolocation.getCurrentPosition(
-            (pos) => loadWeatherByCoords(pos.coords.latitude, pos.coords.longitude),
-            () => renderCity(activeCity)
-          );
-        });
+    const geolocateBtn = document.getElementById('geolocate-btn');
+    if (geolocateBtn && navigator.geolocation) {
+      geolocateBtn.addEventListener('click', () => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude),
+          () => renderCity(activeCity)
+        );
+      });
+    }
+
+    const cBtn = document.getElementById('unit-c-btn');
+    const fBtn = document.getElementById('unit-f-btn');
+
+    function setUnitButtons() {
+      if (cBtn) {
+        cBtn.className = unit === "C"
+          ? "px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm"
+          : "px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-mono text-mono-sm";
       }
+      if (fBtn) {
+        fBtn.className = unit === "F"
+          ? "px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm"
+          : "px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-mono text-mono-sm";
+      }
+    }
 
-      const cBtn = document.getElementById('unit-c-btn');
-      const fBtn = document.getElementById('unit-f-btn');
+    function refreshAfterUnitChange() {
+      setUnitButtons();
+      if (activeWeatherData) {
+        applyWeatherToUI(
+          activeWeatherData.cityLabel,
+          activeWeatherData.data,
+          activeWeatherData.lat,
+          activeWeatherData.lon
+        );
+      } else {
+        renderCity(activeCity);
+      }
+      // Keep the pin popup in sync with the selected unit.
+      if (lastMarkerInfo) {
+        updateMapMarker(
+          lastMarkerInfo.lat,
+          lastMarkerInfo.lon,
+          lastMarkerInfo.label,
+          lastMarkerInfo.tempC,
+          lastMarkerInfo.condition
+        );
+      }
+    }
+
+    if (cBtn) {
       cBtn.addEventListener('click', () => {
         unit = "C";
-        cBtn.className = "px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm";
-        fBtn.className = "px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-mono text-mono-sm";
-        if (activeWeatherData) applyWeatherToUI(activeWeatherData.cityLabel, activeWeatherData.data, activeWeatherData.lat, activeWeatherData.lon);
-        else renderCity(activeCity);
+        refreshAfterUnitChange();
       });
+    }
+    if (fBtn) {
       fBtn.addEventListener('click', () => {
         unit = "F";
-        fBtn.className = "px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm";
-        cBtn.className = "px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-mono text-mono-sm";
-        if (activeWeatherData) applyWeatherToUI(activeWeatherData.cityLabel, activeWeatherData.data, activeWeatherData.lat, activeWeatherData.lon);
-        else renderCity(activeCity);
+        refreshAfterUnitChange();
       });
-    })();
-  </script>
+    }
 
+    /* ------------------------------------------------------------------ *
+     * Boot
+     * ------------------------------------------------------------------ */
+    setUnitButtons();
+    renderCity("London");
+  })();
+</script>
 
 </body></html>
