@@ -995,9 +995,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         marker = L.marker([51.5074, -0.1278]).addTo(map);
         marker.bindPopup(`<strong>London</strong><br>11°C • Mostly Cloudy`).openPopup();
 
-        map.on("click", (e) => {
-          loadWeatherByCoords(e.latlng.lat, e.latlng.lng);
-        });
+        async function fetchWeatherByCoords(lat, lon, fallbackName = null) {
+  try {
+    // 1. Fetch Current Weather by Coordinates
+    const currentUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}&units=metric`;
+    const res = await fetch(currentUrl);
+    if (!res.ok) throw new Error('Failed to fetch location weather');
+    const data = await res.json();
+
+    // Use API city/area name, or fallback to coordinates if clicked over an ocean/remote area
+    const locationName = data.name || fallbackName || `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+
+    // 2. Update UI & Move Map Marker
+    applyLiveWeatherData(data, locationName, lat, lon);
+    updateMapMarker(lat, lon, locationName, Math.round(data.main.temp));
+
+    // 3. Fetch 5-Day / Hourly Forecast for the clicked spot
+    const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}&units=metric`;
+    const fRes = await fetch(forecastUrl);
+    if (fRes.ok) {
+      const fData = await fRes.json();
+      if (typeof applyLiveForecastData === 'function') {
+        applyLiveForecastData(fData);
+      }
+    }
+  } catch (err) {
+    console.error('Map click weather error:', err);
+  }
+}
+
       }
 
       function updateMapView(lat, lon, cityLabel, tempC, condition) {
