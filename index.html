@@ -995,6 +995,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         marker = L.marker([51.5074, -0.1278]).addTo(map);
         marker.bindPopup(`<strong>London</strong><br>11°C • Mostly Cloudy`).openPopup();
 
+        map.on('click', (e) => {
+  const { lat, lng } = e.latlng;
+  fetchWeatherByCoords(lat, lng);
+});
+
+
         async function fetchWeatherByCoords(lat, lon, fallbackName = null) {
   try {
     // 1. Fetch Current Weather by Coordinates
@@ -1023,6 +1029,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     console.error('Map click weather error:', err);
   }
 }
+
+        function updateMapMarker(lat, lon, cityLabel, temp = null) {
+  if (!map) return;
+  const popupText = temp !== null 
+    ? `<b>${cityLabel}</b><br>${temp}°${currentUnit === 'imperial' ? 'F' : 'C'}` 
+    : `<b>${cityLabel}</b>`;
+
+  if (marker) {
+    marker.setLatLng([lat, lon]).setPopupContent(popupText).openPopup();
+  } else {
+    marker = L.marker([lat, lon]).addTo(map).bindPopup(popupText).openPopup();
+  }
+  map.flyTo([lat, lon], map.getZoom(), { duration: 0.7 });
+}
+
 
       }
 
